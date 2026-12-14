@@ -1,0 +1,40 @@
+id	display
+CircCNN	CircCNN
+CircCNNs RCM	CircCNNs RCM
+CircCNNs combined	CircCNNs combined
+CircCNNs double	CircCNNs double
+CircCNNs single	CircCNNs single
+CircCNNs-style baseline	RCM + SpliceBERT
+CircDC (adapted)	CircDC-inspired
+CircNet (adapted)	CircNet (adapted)
+DeepCirCode	DeepCirCode
+GJset	Without intron pairing
+Gpoint	Gpoint
+Gset	Gene architecture only
+J one-hot	J one-hot
+JEDI-pair	JEDI (pairwise)
+LR_G	LR_G
+LR_G_summary	LR_G_summary
+NR-IPE	Without repeat fractions (duplexes)
+NR-SUM	Without repeat fractions (summaries)
+R10	10-kb pairing search
+R3	3-kb pairing search
+R30	30-kb pairing search
+RCM	CircCNNs RCM
+RCM + SpliceBERT	RCM + SpliceBERT
+Random order	Random order
+SUM-SET	Regional summaries only
+circ2LO	circ2LO (adapted)
+circPRIO	Full circPRIO
+circPRIO (sites only)	Splice-site sequences only
+circPRIO (w/o G)	Without gene architecture
+circPRIO (w/o J)	Without splice-site encoder
+circPRIO + duplex reader	circPRIO + duplex reader
+circPRIO-point	Independent scoring (BCE)
+head_B	Independent scoring + ranking
+head_C	Joint scoring (BCE)
+min_intron	Minimum flanking intron length
+noOverlap	Without duplex-overlap bias
+random	Random order
+wide_A	wide_A
+wide_B	wide_B
