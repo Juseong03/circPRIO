@@ -1,8 +1,8 @@
 # circPRIO
 
-**Rank annotated circular RNA back-splice junctions within a gene.** circPRIO scores eligible candidates jointly so researchers can choose a short list for experimental follow-up. A higher score gives a candidate higher priority within its gene. Scores have no calibrated interpretation as abundance, circularization probability or experimental success.
+**Rank candidate circular RNA back-splice junctions within a gene.** circPRIO scores eligible pairs of annotated exon boundaries jointly so researchers can choose a short list for experimental follow-up. A higher score gives a candidate higher priority within its gene. Scores have no calibrated interpretation as abundance, circularization probability or experimental success.
 
-[Run the example](docs/inference.md) · [Reproduce the figures and tables](analysis/README.md) · [Model comparisons](analysis/results/Table1.tsv) · [Ablations](analysis/results/Table2.tsv)
+[Run the example](docs/inference.md) · [Reproduce plots and tables](analysis/README.md) · [Model comparisons](analysis/results/Table1.tsv) · [Ablations](analysis/results/Table2.tsv)
 
 ## Quick start
 
@@ -18,20 +18,22 @@ python -m unittest discover -s tests -v
 
 | Goal | Command | Additional inputs |
 |---|---|---|
-| Regenerate six figures and two tables | `python analysis/reproduce.py` | Install `.[paper]`. Aggregate data are included. |
+| Regenerate the original analysis plots and tables | `python analysis/reproduce.py` | Install `.[paper]`. Aggregate data are included. |
 | Rank a supplied candidate set | `circprio-genome --help` | Install `.[genome]`. Supply model weights, a soft-masked FASTA, SpliceBERT and complete candidate coordinates. |
 | Replay K562 out-of-fold predictions | `circprio rank --help` | Frozen heads and row-aligned embeddings |
 | Recompute evaluation metrics | `python analysis/reproduce.py --evaluation assets/evaluation` | Stored predictions and evaluation metadata |
 
-**Artifact availability.** The three large archives are distributed separately from the source tree. Public download links are pending. The demo, tests and aggregate figure/table workflows run without those archives. See the [archive inventory](docs/inference.md) and [checksums](docs/SHA256SUMS).
+**Artifact availability.** The trained models, candidate representations, reference predictions, and evaluation data are archived on [Zenodo](https://doi.org/10.5281/zenodo.25215779). The demo, tests and aggregate figure/table workflows run without those archives. See the [archive inventory](docs/inference.md) and [checksums](docs/SHA256SUMS).
+
+The [manuscript figure guide](analysis/README.md#manuscript-panels) explains the current figure numbering and how to rebuild the revised panels from the stored results.
 
 ## Model
 
 ![Splice-site, intron-pairing and gene-architecture encoders feeding within-gene scoring](docs/architecture.png)
 
-Each candidate has three 128-dimensional representations. The scoring head concatenates them in the order G, M, J.
+Each candidate has three 128-dimensional representations. The scoring head concatenates them in the order G, M, J. The checkpoint key **M** denotes the **intron pairing embedding (IPE)** in the manuscript. In [genome.py](src/circprio/genome.py), the model loads these weights into [IPETrunk](src/circprio/encoders.py).
 
-* **G** encodes intron lengths, exon span, repeat fractions and GC content.
+* **G** encodes flanking intron lengths, capped flank lengths, the number of spanned exons, soft-masked sequence fractions and GC content.
 * **M** encodes predicted intronic duplexes using location, alignment statistics, region and overlap, together with three regional summaries. The current model omits the base-pair sequence reader.
 * **J** encodes two genomic splice-site windows with SpliceBERT and low-rank adapters.
 
@@ -49,6 +51,6 @@ This revision replaces the earlier circPRIO-RCM interface. Previous CLI commands
 
 The source includes inference, the branch architectures, the joint training objective and evaluation code. Raw read processing, transcript enumeration, full cross-validation training orchestration and historical comparator training are outside this distribution.
 
-Project manuscript — *circPRIO ranks annotated circular RNA back-splice junctions within genes*. Juseong Kim, Sanghun Sel and Giltae Song.
+Project manuscript — *circPRIO ranks candidate circular RNA back-splice junctions within genes*. Juseong Kim, Sanghun Sel and Giltae Song.
 
 [MIT license](LICENSE) · [External resources](THIRD_PARTY_NOTICES.md)

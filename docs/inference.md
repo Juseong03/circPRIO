@@ -1,6 +1,6 @@
 # Inference and frozen-model replay
 
-Run commands from the repository root after installation. Use only trusted artifacts. Check each archive against [SHA256SUMS](SHA256SUMS) before extraction and run `sha256sum -c SHA256SUMS` inside its extracted directory. Do not mix releases.
+Download the archives needed for your task from [Zenodo](https://doi.org/10.5281/zenodo.25215779). Run commands from the repository root after installation. Use only trusted artifacts. Check each archive against [SHA256SUMS](SHA256SUMS) before extraction and run `sha256sum -c SHA256SUMS` inside its extracted directory. Do not mix releases.
 
 | Archive | Extract to | Purpose |
 |---|---|---|
